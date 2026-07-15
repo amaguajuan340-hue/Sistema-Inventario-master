@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - INAMHI</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: floatOrb 20s infinite alternate;
+            z-index: 0;
+        }
+
+        .orb-1 { width: 500px; height: 500px; background: #2563eb; top: -150px; left: -100px; }
+        .orb-2 { width: 400px; height: 400px; background: #3b82f6; bottom: -100px; right: -50px; animation-delay: -5s; }
+        .orb-3 { width: 300px; height: 300px; background: #8b5cf6; top: 40%; left: 40%; animation-duration: 25s; }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.2); }
+        }
+
+        .login-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1000px;
+            margin: 20px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255,255,255,0.1);
+            display: flex;
+            overflow: hidden;
+            min-height: 550px;
+            animation: scaleIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .form-section {
+            width: 45%;
+            padding: 3.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .brand-logo img {
+            max-height: 75px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .badge-soft {
+            background: #eff6ff;
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.75rem;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group-custom .input-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        .form-control-custom {
+            width: 100%;
+            padding: 14px 16px 14px 45px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #334155;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .form-control-custom:focus + .input-icon {
+            color: #3b82f6;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #94a3b8;
+            transition: color 0.3s;
+        }
+        
+        .toggle-password:hover { color: #3b82f6; }
+
+        .btn-3d {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 15px rgba(37, 99, 235, 0.2);
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px rgba(37, 99, 235, 0.3);
+            background: #1d4ed8;
+        }
+
+        .graphic-section {
+            width: 55%;
+            background: #f8fafc;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .floating-item {
+            animation: floatUpDown 6s ease-in-out infinite;
+        }
+
+        .delay-1 { animation-delay: -2s; }
+        .delay-2 { animation-delay: -4s; }
+
+        @keyframes floatUpDown {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .mock-dashboard {
+            background: #ffffff;
+            width: 380px;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .dash-title {
+            font-weight: 700;
+            color: #1e293b;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dash-metrics {
+            display: flex;
+            gap: 15px;
+        }
+
+        .metric-box {
+            flex: 1;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f1f5f9;
+        }
+
+        .metric-box i { font-size: 1.5rem; margin-bottom: 5px; }
+        .metric-box .m-val { font-size: 1.4rem; font-weight: 800; color: #0f172a; line-height: 1; margin-bottom: 3px; }
+        .metric-box .m-lbl { font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; }
+
+        .dash-chart-area {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .donut-chart {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: conic-gradient(#3b82f6 0% 55%, #10b981 55% 85%, #f59e0b 85% 100%);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .donut-chart::after {
+            content: "";
+            width: 50px;
+            height: 50px;
+            background: #f8fafc;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .chart-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .l-dot { width: 10px; height: 10px; border-radius: 3px; }
+        .bg-blue { background: #3b82f6; }
+        .bg-green { background: #10b981; }
+        .bg-orange { background: #f59e0b; }
+
+        .float-badge-icon {
+            position: absolute;
+            top: 60px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: #ffffff;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            color: #3b82f6;
+            font-size: 1.8rem;
+            z-index: 3;
+            transform: rotate(10deg);
+        }
+
+        .float-badge-security {
+            position: absolute;
+            bottom: 60px;
+            left: 30px;
+            background: #2563eb;
+            color: #ffffff;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 15px 30px rgba(37,99,235,0.3);
+            z-index: 3;
+        }
+
+        @media (max-width: 768px) {
+            .login-wrapper { flex-direction: column; min-height: auto; }
+            .form-section { width: 100%; padding: 3rem 2rem; }
+            .graphic-section { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="login-wrapper">
+        <div class="form-section">
+            <div class="text-center mb-4">
+                <div class="brand-logo">
+                    <img src="{{ url_for('static', filename='img/logo_inamhi.png') }}" alt="Logo INAMHI">
+                </div>
+                <h2 class="fw-bold text-dark mb-2">¡Bienvenido!</h2>
+                <span class="badge-soft">Sistema de Inventario TICS</span>
+            </div>
+
+            {% if error %}
+            <div class="alert alert-danger bg-danger bg-opacity-10 text-danger border-0 rounded-3 py-2 px-3 small fw-medium d-flex align-items-center mb-4">
+                <i class="bi bi-exclamation-circle-fill me-2"></i>{{ error }}
+            </div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="mb-1">
+                    <label class="form-label text-muted small fw-bold mb-2">Usuario</label>
+                    <div class="input-group-custom">
+                        <input type="text" name="username" class="form-control-custom" placeholder="Ingrese su usuario" required>
+                        <i class="bi bi-person input-icon"></i>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label text-muted small fw-bold mb-2">Contraseña</label>
+                    <div class="input-group-custom">
+                        <input type="password" name="password" id="inputPassword" class="form-control-custom" placeholder="Ingrese su contraseña" required>
+                        <i class="bi bi-lock input-icon"></i>
+                        <i class="bi bi-eye-slash toggle-password" id="btnTogglePass"></i>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-3d">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Ingresar al sistema
+                </button>
+            </form>
+        </div>
+
+        <div class="graphic-section">
+            <div class="mock-dashboard floating-item">
+                <div class="dash-title">
+                    <div class="bg-primary bg-opacity-10 text-primary p-2 rounded-3">
+                        <i class="bi bi-bar-chart-fill"></i>
+                    </div>
+                    Resumen de Inventario
+                </div>
+                
+                <div class="dash-metrics">
+                    <div class="metric-box">
+                        <i class="bi bi-boxes text-primary"></i>
+                        <span class="m-val">842</span>
+                        <span class="m-lbl">Total Bienes</span>
+                    </div>
+                    <div class="metric-box">
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        <span class="m-val">94%</span>
+                        <span class="m-lbl">Operativos</span>
+                    </div>
+                </div>
+                
+                <div class="dash-chart-area">
+                    <div class="donut-chart">
+                        <i class="bi bi-laptop position-absolute text-secondary fs-5" style="z-index: 5;"></i>
+                    </div>
+                    <div class="chart-legend">
+                        <div class="legend-item"><div class="l-dot bg-blue"></div> Equipos TICS</div>
+                        <div class="legend-item"><div class="l-dot bg-green"></div> Redes</div>
+                        <div class="legend-item"><div class="l-dot bg-orange"></div> Periféricos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="float-badge-icon floating-item delay-1">
+                <i class="bi bi-qr-code-scan"></i>
+            </div>
+
+            <div class="float-badge-security floating-item delay-2">
+                <i class="bi bi-clipboard2-data-fill me-2 fs-5"></i>Panel de Control
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let iconToggle = document.querySelector('#btnTogglePass');
+        let inputPass = document.querySelector('#inputPassword');
+
+        let cambiarVisibilidad = () => {
+            let tipo = inputPass.getAttribute('type');
+            
+            if (tipo === 'password') {
+                inputPass.setAttribute('type', 'text');
+                iconToggle.classList.replace('bi-eye-slash', 'bi-eye');
+            } else {
+                inputPass.setAttribute('type', 'password');
+                iconToggle.classList.replace('bi-eye', 'bi-eye-slash');
+            }
+        };
+
+        iconToggle.addEventListener('click', cambiarVisibilidad);
+    </script>
+</body>
+</html>

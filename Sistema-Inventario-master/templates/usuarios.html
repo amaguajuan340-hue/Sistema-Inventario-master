@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Usuarios - INAMHI</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(220, 233, 255, 0.8) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(200, 240, 255, 0.7) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(220, 233, 255, 0.8) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(230, 240, 255, 0.7) 0px, transparent 50%);
+            background-size: 200% 200%;
+            animation: movimiento3D 15s ease infinite;
+            color: #1e293b;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes movimiento3D {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+
+        .esfera {
+            position: fixed;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.1));
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05), inset 0 0 20px rgba(255,255,255,0.5);
+            backdrop-filter: blur(10px);
+            z-index: -1;
+            animation: flotar 8s ease-in-out infinite;
+        }
+
+        .esfera-1 { width: 300px; height: 300px; top: -100px; left: -100px; animation-delay: 0s; }
+        .esfera-2 { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-delay: 2s; }
+        .esfera-3 { width: 150px; height: 150px; top: 40%; left: 80%; animation-delay: 4s; }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        .navbar-glass {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card-glass:hover {
+            transform: translateY(-5px);
+        }
+
+        .btn-3d {
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-3d-primary {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3), inset 0 2px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-3d-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 25px rgba(37, 99, 235, 0.4), inset 0 2px 0 rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .table-custom {
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .table-custom thead th {
+            border: none;
+            background: transparent;
+            color: #64748b;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .table-custom tbody tr {
+            background: #ffffff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border-radius: 12px;
+            transition: all 0.2s;
+        }
+
+        .table-custom tbody tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+            z-index: 10;
+            position: relative;
+        }
+
+        .table-custom td {
+            border: none;
+            padding: 18px;
+            vertical-align: middle;
+        }
+
+        .table-custom td:first-child { border-top-left-radius: 12px; border-bottom-left-radius: 12px; }
+        .table-custom td:last-child { border-top-right-radius: 12px; border-bottom-right-radius: 12px; }
+
+        .search-glass {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 12px;
+            padding: 12px 20px 12px 45px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .search-glass:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        .search-wrapper { position: relative; width: 350px; }
+        .search-wrapper i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 1.1rem;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .form-floating .form-control, .form-floating .form-select {
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .form-floating .form-control:focus, .form-floating .form-select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+            background: #ffffff;
+        }
+
+        .badge-admin { background-color: #fee2e2; color: #dc2626; border: 1px solid #fca5a5; }
+        .badge-tecnico { background-color: #dbeafe; color: #2563eb; border: 1px solid #bfdbfe; }
+        
+        .pass-input-group .form-control {
+            border-top-left-radius: 8px;
+            border-bottom-left-radius: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+        
+        .pass-input-group .btn {
+            border-top-right-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="esfera esfera-1"></div>
+    <div class="esfera esfera-2"></div>
+    <div class="esfera esfera-3"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass mb-5 py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold" href="#">
+                <i class="bi bi-shield-lock-fill text-primary me-3 fs-3"></i>
+                <span class="letter-spacing-1">SISTEMA DE CONTROL</span>
+                <span class="ms-2 text-white-50 fw-normal">| Panel de Administración</span>
+            </a>
+            
+            <div class="d-flex align-items-center gap-3">
+                <a href="/inventario" class="btn btn-outline-warning rounded-pill d-flex align-items-center px-4">
+                    <i class="bi bi-box-seam me-2"></i>Volver al Inventario
+                </a>
+                
+                <a href="/logout" class="btn btn-danger rounded-pill d-flex align-items-center px-4 shadow-sm">
+                    <i class="bi bi-power me-2"></i>Cerrar Sesión
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container pb-5">
+        
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1 text-dark">Gestión de Usuarios</h2>
+                <p class="text-muted">Administre los accesos y roles del personal institucional.</p>
+            </div>
+            <button type="button" class="btn-3d btn-3d-primary d-flex align-items-center" data-bs-toggle="modal" data-bs-target="#modalRegistroUsuario">
+                <i class="bi bi-person-plus-fill me-2 fs-5"></i>
+                Nuevo Usuario
+            </button>
+        </div>
+
+        <div class="card-glass p-4 mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="fw-bold m-0 text-dark">
+                    <i class="bi bi-people-fill text-primary me-2"></i>Usuarios con Acceso Autorizado
+                </h5>
+                <div class="search-wrapper">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="filtroUsuarios" class="search-glass" placeholder="Filtrar por nombre o rol...">
+                </div>
+            </div>
+            
+            <div class="table-responsive mt-3">
+                <table class="table table-custom align-middle" id="tablaUsuarios">
+                    <thead>
+                        <tr>
+                            <th class="ps-4 text-center" style="width: 80px;">ID</th>
+                            <th>Nombre de Usuario</th>
+                            <th>Rol Institucional</th>
+                            <th class="text-end pe-4">Forzar Nueva Contraseña</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTabla">
+                        {% for u in usuarios %}
+                        <tr>
+                            <td class="ps-4 text-center fw-bold text-muted">{{ u['id'] }}</td>
+                            <td class="fw-bold text-dark fs-6">{{ u['username'] }}</td>
+                            <td>
+                                {% if u['rol'] == 'Administrador' %}
+                                    <span class="badge badge-admin rounded-pill px-3 py-2 fw-bold">
+                                        <i class="bi bi-shield-shaded me-1"></i>{{ u['rol'] }}
+                                    </span>
+                                {% else %}
+                                    <span class="badge badge-tecnico rounded-pill px-3 py-2 fw-bold">
+                                        <i class="bi bi-wrench-adjustable me-1"></i>{{ u['rol'] }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                            <td class="pe-4">
+                                <form action="/usuarios/cambiar_clave/{{ u['id'] }}" method="POST" class="change-pass-form d-flex justify-content-end">
+                                    <div class="input-group input-group-sm pass-input-group" style="width: 250px;">
+                                        <input type="text" name="nueva_password" class="form-control px-3" required placeholder="Nueva clave...">
+                                        <button type="submit" class="btn btn-dark fw-medium px-3">Actualizar</button>
+                                    </div>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Nuevo Usuario -->
+    <div class="modal fade" id="modalRegistroUsuario" tabindex="-1" aria-labelledby="modalRegistroUsuarioLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 p-2">
+                <div class="modal-header border-0 pb-0">
+                    <h4 class="modal-title fw-bold text-dark" id="modalRegistroUsuarioLabel">
+                        <div class="bg-primary bg-opacity-10 text-primary d-inline-block p-2 rounded-circle me-2">
+                            <i class="bi bi-person-badge"></i>
+                        </div>
+                        Registrar Técnico
+                    </h4>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-4">Cree las credenciales de acceso para los técnicos. Las contraseñas se almacenarán cifradas de forma segura.</p>
+                    
+                    <form action="/usuarios" method="POST" class="row g-4">
+                        <div class="col-12">
+                            <div class="form-floating shadow-sm rounded-3">
+                                <input type="text" name="username" class="form-control border-0" id="floatingUser" placeholder="ej. lcorrea" required>
+                                <label for="floatingUser"><i class="bi bi-person me-2 text-primary"></i>Nombre de Usuario (Login)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="form-floating shadow-sm rounded-3">
+                                <input type="password" name="password" class="form-control border-0" id="floatingPass" placeholder="Contraseña" required>
+                                <label for="floatingPass"><i class="bi bi-key me-2 text-primary"></i>Contraseña Inicial</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="form-floating shadow-sm rounded-3">
+                                <select name="rol" class="form-select border-0" id="floatingRol" required>
+                                    <option value="Técnico Levantamiento">Técnico Levantamiento</option>
+                                    <option value="Administrador">Administrador</option>
+                                </select>
+                                <label for="floatingRol"><i class="bi bi-briefcase me-2 text-primary"></i>Rol del Usuario</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 mt-5">
+                            <button type="submit" class="btn-3d btn-3d-primary w-100 fs-5 d-flex justify-content-center align-items-center">
+                                <i class="bi bi-check2-circle me-2 fs-4"></i>Crear Cuenta
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let iniciarGestor = () => {
+            let inputFiltro = document.querySelector('#filtroUsuarios');
+            let filas = document.querySelectorAll('#cuerpoTabla tr');
+
+            let aplicarFiltro = (evento) => {
+                let textoBusqueda = evento.target.value.toLowerCase().trim();
+                
+                filas.forEach((fila) => {
+                    let contenido = fila.textContent.toLowerCase();
+                    if (contenido.includes(textoBusqueda)) {
+                        fila.style.display = '';
+                    } else {
+                        fila.style.display = 'none';
+                    }
+                });
+            };
+
+            if (inputFiltro) {
+                inputFiltro.addEventListener('keyup', aplicarFiltro);
+            }
+
+            let formulariosClave = document.querySelectorAll('.change-pass-form');
+            formulariosClave.forEach((form) => {
+                form.addEventListener('submit', (evento) => {
+                    let confirmado = confirm('¿Confirmas que deseas actualizar la contraseña para este usuario?');
+                    if (!confirmado) {
+                        evento.preventDefault();
+                    }
+                });
+            });
+        };
+
+        document.addEventListener('DOMContentLoaded', iniciarGestor);
+    </script>
+</body>
+</html>

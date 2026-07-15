@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Bien - {{ bien[0] }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .btn-volver { background-color: #34495e; color: white; padding: 10px 15px; text-decoration: none; border-radius: 4px; }
+        .grid-formulario {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            background: #fdfdfd;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+        }
+        .campo-form { display: flex; flex-direction: column; }
+        .campo-form label { font-size: 12px; font-weight: bold; margin-bottom: 5px; color: #333; }
+        .campo-form input { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px; }
+        .campo-form input[readonly] { background-color: #e9ecef; cursor: not-allowed; }
+        .btn-guardar {
+            background-color: #f39c12; color: white; padding: 12px 20px;
+            border: none; border-radius: 5px; cursor: pointer; font-size: 16px;
+            grid-column: 1 / -1; margin-top: 10px; font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h2>✏️ Editando Registro: {{ bien[0] }}</h2>
+        <a href="/inventario" class="btn-volver">⬅️ Volver al Inventario</a>
+    </div>
+
+    <form action="/editar/{{ bien[0] }}" method="POST">
+        <div class="grid-formulario">
+            {% for i in range(46) %}
+            <div class="campo-form">
+                <label>{{ columnas[i] }}</label>
+                <input type="text" name="{{ columnas[i] }}" value="{{ bien[i] }}" {% if i == 0 %}readonly{% endif %}>
+            </div>
+            {% endfor %}
+            
+            <button class="btn-guardar" type="submit">💾 Guardar Cambios</button>
+        </div>
+    </form>
+
+</body>
+</html>
